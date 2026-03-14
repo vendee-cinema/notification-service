@@ -19,7 +19,7 @@ export class NotificationController {
 		@Ctx() context: RmqContext
 	) {
 		try {
-			console.log('OTP event received: ', data)
+			await this.notificationService.sendOtp(data)
 			this.rmqService.ack(context)
 		} catch (error: any) {
 			console.log('OTP processing error: ', error.message ?? error)
