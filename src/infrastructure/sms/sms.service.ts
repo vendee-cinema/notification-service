@@ -27,4 +27,8 @@ export class SmsService {
 	async sendOtp(to: string, code: string) {
 		return await this.send(to, `VendeeCinema confirmation code: ${code}`)
 	}
+
+	async sendPhoneChange(to: string, code: string) {
+		return await this.send(to, `Phone number change confirmation code: ${code}`)
+	}
 }

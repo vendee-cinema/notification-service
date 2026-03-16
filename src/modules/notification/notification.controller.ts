@@ -1,6 +1,10 @@
 import { Controller, Logger } from '@nestjs/common'
 import { Ctx, EventPattern, Payload, RmqContext } from '@nestjs/microservices'
-import type { OtpRequestedEvent } from '@vendee-cinema/contracts'
+import type {
+	EmailChangedEvent,
+	OtpRequestedEvent,
+	PhoneChangedEvent
+} from '@vendee-cinema/contracts'
 
 import { RmqService } from '@/infrastructure/rmq'
 
@@ -25,6 +29,34 @@ export class NotificationController {
 			this.rmqService.ack(context)
 		} catch (error: any) {
 			this.logger.error('OTP processing error: ', error.message ?? error)
+			this.rmqService.nack(context)
+		}
+	}
+
+	@EventPattern('account.email.changed')
+	public async emailChanged(
+		@Payload() data: EmailChangedEvent,
+		@Ctx() context: RmqContext
+	) {
+		try {
+			await this.notificationService.sendEmailChange(data)
+			this.rmqService.ack(context)
+		} catch (error: any) {
+			this.logger.error('Email change error: ', error.message ?? error)
+			this.rmqService.nack(context)
+		}
+	}
+
+	@EventPattern('account.phone.changed')
+	public async phoneChanged(
+		@Payload() data: PhoneChangedEvent,
+		@Ctx() context: RmqContext
+	) {
+		try {
+			await this.notificationService.sendPhoneChange(data)
+			this.rmqService.ack(context)
+		} catch (error: any) {
+			this.logger.error('Phone change error: ', error.message ?? error)
 			this.rmqService.nack(context)
 		}
 	}
