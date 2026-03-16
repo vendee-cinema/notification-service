@@ -1,0 +1,32 @@
+import { DynamicModule, Module } from '@nestjs/common'
+
+import { SMS_OPTIONS } from './constants'
+import type { SmsAsyncOptions, SmsOptions } from './interfaces'
+import { SmsService } from './sms.service'
+
+@Module({})
+export class SmsModule {
+	public static register(options: SmsOptions): DynamicModule {
+		return {
+			module: SmsModule,
+			providers: [SmsService, { provide: SMS_OPTIONS, useValue: options }],
+			exports: [SmsService]
+		}
+	}
+
+	public static registerAsync(options: SmsAsyncOptions): DynamicModule {
+		return {
+			module: SmsModule,
+			imports: [...(options.imports ?? [])],
+			providers: [
+				SmsService,
+				{
+					provide: SMS_OPTIONS,
+					inject: options.inject ?? [],
+					useFactory: options.useFactory
+				}
+			],
+			exports: [SmsService]
+		}
+	}
+}

@@ -17,6 +17,13 @@ export default () => {
 			password: env.SMTP_PASSWORD,
 			fromAddress: env.SMTP_FROM_ADDRESS,
 			secure: env.SMTP_SECURE
+		},
+		twilio: {
+			accountSid: env.TWILIO_ACCOUNT_SID,
+			verificationServiceSid: env.TWILIO_VERIFICATION_SERVICE_SID,
+			messagingServiceSid: env.TWILIO_MESSAGING_SERVICE_SID,
+			authToken: env.TWILIO_AUTH_TOKEN,
+			sender: env.TWILIO_SENDER
 		}
 	}
 }

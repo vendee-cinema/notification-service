@@ -17,5 +17,11 @@ export default z.object({
 	SMTP_USERNAME: z.string().nonempty(),
 	SMTP_PASSWORD: z.string().nonempty(),
 	SMTP_FROM_ADDRESS: z.email().nonempty(),
-	SMTP_SECURE: z.string().transform(v => v === 'true')
+	SMTP_SECURE: z.string().transform(v => v === 'true'),
+
+	TWILIO_ACCOUNT_SID: z.string().nonempty(),
+	TWILIO_VERIFICATION_SERVICE_SID: z.string().nonempty(),
+	TWILIO_MESSAGING_SERVICE_SID: z.string().nonempty(),
+	TWILIO_AUTH_TOKEN: z.string().nonempty(),
+	TWILIO_SENDER: z.string().nonempty()
 })
