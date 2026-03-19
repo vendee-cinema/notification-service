@@ -5,6 +5,7 @@ import configuration from './config/configuration'
 import { MailModule } from './infrastructure/mail'
 import { RmqModule } from './infrastructure/rmq'
 import { NotificationModule } from './modules/notification'
+import { ObservabilityModule } from './observability'
 
 @Module({
 	imports: [
@@ -19,6 +20,7 @@ import { NotificationModule } from './modules/notification'
 			expandVariables: true
 		}),
 		RmqModule,
+		ObservabilityModule,
 		NotificationModule,
 		MailModule
 	]
