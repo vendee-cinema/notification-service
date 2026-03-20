@@ -14,7 +14,7 @@ export class RmqService {
 		@InjectMetric('rmq_events_nack_total')
 		private readonly nackTotal: Counter<string>
 	) {
-		this.SERVICE_NAME = 'notification'
+		this.SERVICE_NAME = 'notification-service'
 	}
 
 	public ack(context: RmqContext, event: string): void {
