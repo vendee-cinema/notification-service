@@ -2,9 +2,9 @@ import { Controller, Logger } from '@nestjs/common'
 import { Ctx, EventPattern, Payload, RmqContext } from '@nestjs/microservices'
 import type {
 	EmailChangedEvent,
-	OtpRequestedEvent,
 	PhoneChangedEvent
-} from '@vendee-cinema/contracts'
+} from '@vendee-cinema/contracts/account'
+import type { OtpRequestedEvent } from '@vendee-cinema/contracts/auth'
 import { InjectMetric } from '@willsoto/nestjs-prometheus'
 import { Counter, Histogram } from 'prom-client'
 

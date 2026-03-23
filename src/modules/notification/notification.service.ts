@@ -1,9 +1,9 @@
 import { Injectable } from '@nestjs/common'
 import type {
 	EmailChangedEvent,
-	OtpRequestedEvent,
 	PhoneChangedEvent
-} from '@vendee-cinema/contracts'
+} from '@vendee-cinema/contracts/account'
+import type { OtpRequestedEvent } from '@vendee-cinema/contracts/auth'
 
 import { MailService } from '@/infrastructure/mail'
 import { SmsService } from '@/infrastructure/sms'
